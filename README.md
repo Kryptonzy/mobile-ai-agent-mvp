@@ -15,7 +15,8 @@
 
 ```powershell
 $OutputEncoding = [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
-cd "<project-root>"
+git clone https://github.com/Kryptonzy/mobile-ai-agent-mvp.git
+cd mobile-ai-agent-mvp
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --reload --port 8000
@@ -25,7 +26,7 @@ python -m venv .venv
 
 ```powershell
 $OutputEncoding = [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
-cd "<project-root>"
+cd frontend
 npm install
 npm run dev
 ```
@@ -36,7 +37,6 @@ npm run dev
 
 ```powershell
 $OutputEncoding = [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
-cd "<project-root>"
 .\.venv\Scripts\python.exe -m pytest backend/tests
 cd frontend
 npm run build
